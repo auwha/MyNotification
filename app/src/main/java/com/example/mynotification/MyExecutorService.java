@@ -17,7 +17,6 @@ public class MyExecutorService {
     private Activity activity;
     private ProgressBar progressBar;
     private ImageView imageView;
-    private Bitmap image;
 
     public MyExecutorService(Activity activity, ProgressBar progressBar, ImageView imageView) {
         this.activity = activity;
@@ -33,15 +32,7 @@ public class MyExecutorService {
                 progressBar.setVisibility(View.VISIBLE);
             });
 
-            // doInBackground
-            try {
-                URL url = new URL(imageSrc);
-                HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-                httpURLConnection.connect();
-                image = BitmapFactory.decodeStream(httpURLConnection.getInputStream());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            Bitmap image = DownloadFromNetwork.downloadImage(imageSrc);
 
             // onPostExecute
             activity.runOnUiThread(() -> {

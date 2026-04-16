@@ -40,23 +40,24 @@ public class MyAsyncTask extends AsyncTask<String, String, Bitmap> {
 
     @Override
     protected Bitmap doInBackground(String... strings) {
-        Bitmap image;
-        try {
-            URL url = new URL(strings[0]);
-            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-            httpURLConnection.connect();
-            image = BitmapFactory.decodeStream(httpURLConnection.getInputStream());
-            Log.d(TAG, "doInBackground() called with: strings = [" + strings + "]");
-            dialog.setProgress(50);
-            try {
-                Thread.sleep(5000);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return image;
+//        Bitmap image;
+//        try {
+//            URL url = new URL(strings[0]);
+//            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+//            httpURLConnection.connect();
+//            image = BitmapFactory.decodeStream(httpURLConnection.getInputStream());
+//            Log.d(TAG, "doInBackground() called with: strings = [" + strings + "]");
+//            dialog.setProgress(50);
+//            try {
+//                Thread.sleep(5000);
+//            } catch (InterruptedException e) {
+//                throw new RuntimeException(e);
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return image;
+        return DownloadFromNetwork.downloadImage(strings[0]);
     }
 
     @Override
